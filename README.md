@@ -14,6 +14,9 @@ Pelo terminal, a partir da pasta do projeto:
 | Compilar e rodar o sistema | `mvn compile exec:java` |
 | Gerar o jar executável | `mvn package` |
 | Rodar o jar gerado | `java -jar target\gestao-de-bebidas-1.0.jar` |
+| Rodar a versão gráfica (`JOptionPane`) | `mvn compile` e depois `java -cp target\classes app.MainGrafico` |
+
+Na IntelliJ, a versão gráfica roda clicando com o botão direito em `MainGrafico` e escolhendo *Run*. As duas versões usam os mesmos arquivos em `dados/`.
 
 Se os acentos aparecerem errados no Windows, rode `chcp 65001` antes.
 
@@ -40,7 +43,7 @@ Na primeira execução o sistema cria a pasta `dados/` com 9 bebidas de exemplo.
 | 2 | Interface com as operações principais e classe concreta que guarda os dados em `ArrayList`/`LinkedList` | Interface `servico/OperacoesBebidas.java`; implementação `servico/GerenciadorBebidas.java`, que guarda bebidas e vendas em `ArrayList` |
 | 3 | Exceção própria (herda de `Exception`), lançada com `throws` na interface e na classe, e tratada com `try/catch` no menu | `excecoes/` (`GestaoBebidasException` e as filhas); `throws` em `OperacoesBebidas` e `GerenciadorBebidas` (ex.: `vender`, `buscarPorId`, `cadastrar`); `try/catch` em `Main.executarMenu()` |
 | 4 | Persistir em arquivo texto editável, com `BufferedReader`/`BufferedWriter` | `persistencia/ArquivoRepositorio.java`. Lê no início (`Main.carregarDados()`) e grava ao sair (opção 0), na opção 9 e depois de cada alteração. Arquivos: `dados/bebidas.csv` e `dados/vendas.csv` |
-| 5 | Menu com ao menos 6 operações (cadastrar, pesquisar, salvar dados, sair...) | `app/Main.java`: menu de texto com 8 operações, mais *Salvar dados* e *Salvar e sair*, todas ligadas aos métodos da interface |
+| 5 | Menu com ao menos 6 operações (cadastrar, pesquisar, salvar dados, sair...) | `app/Main.java` (menu de texto) e `app/MainGrafico.java` (menu gráfico com `JOptionPane`): 8 operações, mais *Salvar dados* e *Salvar e sair*, todas ligadas aos métodos da interface |
 | 6 (opcional) | Classe herdada por outras, abstrata ou não | `Bebida` e `BebidaAlcoolica` (abstratas) → `Cerveja`, `Vinho`, `Refrigerante`, `Suco` |
 
 ## Estrutura (padrão Maven)
@@ -48,7 +51,7 @@ Na primeira execução o sistema cria a pasta `dados/` com 9 bebidas de exemplo.
 ```
 pom.xml                          configuração do Maven (Java 17, JUnit 5, jar executável)
 src/main/java/
-  app/          Main (menu) e Entrada (leitura segura do teclado)
+  app/          Main (menu de texto), MainGrafico (menu com JOptionPane) e Entrada (leitura segura do teclado)
   modelo/       Bebida, BebidaAlcoolica, Cerveja, Vinho, Refrigerante, Suco, Venda,
                 interfaces Tributavel e Persistivel
   servico/      OperacoesBebidas (interface), GerenciadorBebidas (implementação) e DadosExemplo
