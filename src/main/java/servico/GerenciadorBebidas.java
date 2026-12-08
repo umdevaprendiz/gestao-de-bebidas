@@ -50,11 +50,15 @@ public class GerenciadorBebidas implements OperacoesBebidas {
 
     @Override
     public void cadastrar(Bebida nova) throws DadosInvalidosException {
-        int posicao = bebidas.indexOf(nova);
-        if (posicao >= 0) {
-            Bebida existente = bebidas.get(posicao);
-            throw new DadosInvalidosException("Já existe '" + existente.getNome() + "' de "
-                    + existente.getVolumeMl() + " ml cadastrada (ID " + existente.getId() + ").");
+        if (bebidas.contains(nova)) {
+            throw new DadosInvalidosException("Já existe uma bebida com o ID " + nova.getId() + ".");
+        }
+        for (Bebida existente : bebidas) {
+            if (existente.getNome().equalsIgnoreCase(nova.getNome())
+                    && existente.getVolumeMl() == nova.getVolumeMl()) {
+                throw new DadosInvalidosException("Já existe '" + existente.getNome() + "' de "
+                        + existente.getVolumeMl() + " ml cadastrada (ID " + existente.getId() + ").");
+            }
         }
         bebidas.add(nova);
     }

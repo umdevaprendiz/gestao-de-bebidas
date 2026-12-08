@@ -57,6 +57,12 @@ class GerenciadorBebidasTest {
     }
 
     @Test
+    void naoPermiteCadastrarIdRepetido() {
+        assertThrows(DadosInvalidosException.class, () -> gerenciador.cadastrar(
+                new Cerveja(1, "Outra", 9.0, 1, 350, 5.0, "IPA")));
+    }
+
+    @Test
     void mesmoNomeComVolumeDiferenteEhPermitido() throws Exception {
         gerenciador.cadastrar(new Cerveja(gerenciador.gerarProximoId(), "Cerveja", 18.0, 1, 600, 5.0, "Pilsen"));
 

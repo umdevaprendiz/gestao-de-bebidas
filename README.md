@@ -42,7 +42,7 @@ Na primeira execução o sistema cria a pasta `dados/` com 9 bebidas de exemplo.
 
 | Req. | O que pede | Como o projeto atende |
 |---|---|---|
-| 1 | Classe de entidade com `hashCode` e `equals` | `modelo/Bebida.java`: `equals`/`hashCode` comparam **nome (sem diferenciar maiúsculas) + volume**. São usados em `GerenciadorBebidas.cadastrar()` (via `indexOf`) para impedir bebida duplicada |
+| 1 | Classe de entidade com `hashCode` e `equals` | `modelo/Bebida.java`: `equals`/`hashCode` comparam o **ID**. São usados em `GerenciadorBebidas.cadastrar()` (via `contains`) para impedir ID repetido. O mesmo método também recusa bebida com o mesmo nome e volume |
 | 2 | Interface com as operações principais e classe concreta que guarda os dados em `ArrayList`/`LinkedList` | Interface `servico/OperacoesBebidas.java`; implementação `servico/GerenciadorBebidas.java`, que guarda bebidas e vendas em `ArrayList` |
 | 3 | Exceção própria (herda de `Exception`), lançada com `throws` na interface e na classe, e tratada com `try/catch` no menu | `excecoes/` (`GestaoBebidasException` e as filhas); `throws` em `OperacoesBebidas` e `GerenciadorBebidas` (ex.: `vender`, `buscarPorId`, `cadastrar`); `try/catch` em `Main.executarMenu()` |
 | 4 | Persistir em arquivo texto editável, com `BufferedReader`/`BufferedWriter` | `persistencia/ArquivoRepositorio.java`. Lê no início (`Main.carregarDados()`) e grava ao sair (opção 0), na opção 9 e depois de cada alteração. Arquivos: `dados/bebidas.csv` e `dados/vendas.csv` |
@@ -84,7 +84,7 @@ A única dependência do projeto é o JUnit 5, usado apenas nos testes (`scope` 
 | Composição / separação de responsabilidades | `GerenciadorBebidas` "tem" bebidas, vendas e um repositório; `Main` só faz a interface com o usuário |
 | Persistência em arquivos (`try-with-resources`) | `persistencia/ArquivoRepositorio.java` |
 | Strings (`split`, `format`, `equalsIgnoreCase`...) | `BebidaFactory`, `Bebida.toString()` |
-| Testes automáticos com JUnit | `src/test/java/` (34 testes) |
+| Testes automáticos com JUnit | `src/test/java/` (35 testes) |
 | Maven | `pom.xml` |
 
 ## Diagrama de classes (UML)
@@ -186,7 +186,7 @@ Linhas inválidas (editadas à mão, por exemplo) são ignoradas com um aviso, s
 
 ## Testes
 
-`mvn test` roda 34 testes JUnit 5:
+`mvn test` roda 35 testes JUnit 5:
 
 | Classe de teste | O que verifica |
 |---|---|

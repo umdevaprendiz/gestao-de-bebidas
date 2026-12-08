@@ -123,13 +123,12 @@ public abstract class Bebida implements Tributavel, Persistivel, Comparable<Bebi
             return false;
         }
         Bebida outra = (Bebida) objeto;
-        return volumeMl == outra.volumeMl
-                && nome.toLowerCase(Locale.ROOT).equals(outra.nome.toLowerCase(Locale.ROOT));
+        return id == outra.id;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nome.toLowerCase(Locale.ROOT), volumeMl);
+        return Objects.hash(id);
     }
 
     @Override

@@ -107,22 +107,20 @@ class BebidaTest {
     }
 
     @Test
-    void mesmoNomeEVolumeSaoIguaisMesmoComIdPrecoEMaiusculasDiferentes() throws Exception {
+    void mesmoIdSaoIguaisMesmoComOutrosDadosDiferentes() throws Exception {
         Bebida a = new Cerveja(1, "Skol", 4.5, 10, 350, 4.7, "Pilsen");
-        Bebida b = new Cerveja(2, "SKOL", 5.0, 3, 350, 4.7, "Pilsen");
+        Bebida b = new Cerveja(1, "Brahma", 9.0, 3, 600, 4.8, "Pilsen");
 
         assertEquals(a, b);
         assertEquals(a.hashCode(), b.hashCode());
     }
 
     @Test
-    void volumeOuNomeDiferenteSaoBebidasDiferentes() throws Exception {
-        Bebida lata = new Cerveja(1, "Skol", 4.5, 10, 350, 4.7, "Pilsen");
-        Bebida garrafa = new Cerveja(2, "Skol", 9.0, 10, 600, 4.7, "Pilsen");
-        Bebida outra = new Cerveja(3, "Brahma", 4.5, 10, 350, 4.8, "Pilsen");
+    void idDiferenteSaoBebidasDiferentes() throws Exception {
+        Bebida a = new Cerveja(1, "Skol", 4.5, 10, 350, 4.7, "Pilsen");
+        Bebida b = new Cerveja(2, "Skol", 4.5, 10, 350, 4.7, "Pilsen");
 
-        assertNotEquals(lata, garrafa);
-        assertNotEquals(lata, outra);
+        assertNotEquals(a, b);
     }
 
     @Test
@@ -138,7 +136,7 @@ class BebidaTest {
     void hashSetNaoGuardaBebidasRepetidas() throws Exception {
         Set<Bebida> conjunto = new HashSet<>();
         conjunto.add(new Cerveja(1, "Skol", 4.5, 10, 350, 4.7, "Pilsen"));
-        conjunto.add(new Cerveja(2, "skol", 5.0, 3, 350, 4.7, "Pilsen"));
+        conjunto.add(new Cerveja(1, "Skol", 5.0, 3, 350, 4.7, "Pilsen"));
         conjunto.add(new Vinho(3, "Casillero", 59.9, 12, 750, 13.5, "Tinto"));
 
         assertEquals(2, conjunto.size());
